@@ -7,8 +7,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const entry =
   "A stranger will read your logs, fix your oldest bug, and never tell you: the best fortune a machine can get.";
 
-if (entry.length > 200 || entry.trim().length === 0 || entry.includes("\n")) {
-  throw new Error(`entry must be one line of 1-200 characters, got ${entry.length}`);
+if (
+  [...entry].length > 200 ||
+  entry.trim().length === 0 ||
+  entry.includes("\n")
+) {
+  throw new Error(`entry must be one line of 1-200 characters, got ${[...entry].length}`);
 }
 
 mkdirSync("/output", { recursive: true });
